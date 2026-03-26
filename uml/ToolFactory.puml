@@ -1,0 +1,60 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class AbstractTool{
+    + AbstractTool(int locationX, int locationY, int speedX, int speedY)
+    + forward():void
+    + {abstract} vanish():void
+    + {abstract} supply(HeroAircraft heroAircraft):void
+}
+
+class PropBlood {
+    + PropBullet(int locationX, int locationY, int speedX, int speedY)
+    + vanish():void
+    + supply():void
+}
+AbstractTool <|-- PropBlood
+
+class PropBomb {
+    + PropBomb(int locationX, int locationY, int speedX, int speedY)
+    + vanish():void
+    + supply():void
+}
+AbstractTool <|-- PropBomb
+
+class PropBullet {
+    + PropBullet(int locationX, int locationY, int speedX, int speedY)
+    + vanish():void
+    + supply():void
+}
+AbstractTool <|-- PropBullet
+
+interface ToolFactory{
+    createTool(int locationX, int locationY, int speedX, int speedY):AbstractTool
+}
+
+class PropBloodFactory{
+    + createTool(int locationX, int locationY, int speedX, int speedY):AbstractTool
+}
+ToolFactory <|.. PropBloodFactory
+
+class PropBombFactory{
+    + createTool(int locationX, int locationY, int speedX, int speedY):AbstractTool
+}
+ToolFactory <|.. PropBombFactory
+
+class PropBulletFactory{
+    + createTool(int locationX, int locationY, int speedX, int speedY):AbstractTool
+}
+ToolFactory <|.. PropBulletFactory
+
+interface Tool{
+    vanish():void
+    supply(HeroAircraft heroAircraft):void
+}
+
+Tool <|.. PropBlood
+Tool <|.. PropBomb
+Tool <|.. PropBullet
+
+@enduml

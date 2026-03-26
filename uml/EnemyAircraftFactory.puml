@@ -1,0 +1,55 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class AbstractEnemyAircraft{
+    + {abstract} dropTool():AbstractTool
+}
+
+class MobEnemy {
+    - dropToolPercent: int
+    + MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + dropTool():AbstractTool
+}
+
+AbstractEnemyAircraft <|-- MobEnemy
+
+class EliteEnemy{
+    - shootNum: int
+    - power: int
+    - direction: int
+    - dropToolPercent: int
+    + EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+    + dropTool():AbstractTool
+}
+
+AbstractEnemyAircraft <|-- EliteEnemy
+
+interface EnemyAircraftFactory{
+    createEnemyAircraft(int locationX, int locationY, int speedX, int speedY, int hp):AbstractEnemyAircraft
+}
+
+class MobEnemyFactory{
+    + createEnemyAircraft(int locationX, int locationY, int speedX, int speedY, int hp):AbstractEnemyAircraft
+}
+
+EnemyAircraftFactory <|.. MobEnemyFactory
+
+class EliteEnemyFactory{
+    + createEnemyAircraft(int locationX, int locationY, int speedX, int speedY, int hp):AbstractEnemyAircraft
+}
+
+EnemyAircraftFactory <|.. EliteEnemyFactory
+
+interface EnemyAircraft{
+    dropTool():AbstractTool
+}
+
+EnemyAircraft <|.. MobEnemy
+EnemyAircraft <|.. EliteEnemy
+
+
+@enduml

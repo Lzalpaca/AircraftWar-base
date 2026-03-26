@@ -1,0 +1,44 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class AbstractGameMode
+{
+	# enemyMaxNumber:int
+	# eliteEnemyPercent:int
+	# hasBoss:boolean
+	# bossScoreThreshold:int
+	# bossHp:int
+	# mobHp:int
+	# eliteHp:int
+	# superEliteHp:int
+	# cycleDuration:int
+	# increaseDifficulty:boolean
+	+ initializeDifficulty():void
+    + {abstract}setBasicParameters():void
+    + {abstract}setEnemyParameters():void
+    + {abstract}setBossParameters():void
+    + {abstract}setDifficultyIncrease():void
+    + {abstract}increaseDifficulty(int currentTime, int currentScore):void
+    + getEnemyMaxNumber():int
+    + getEliteEnemyPercent():boolean
+    + hasBoss():int
+    + getBossScoreThreshold():int
+    + getBossHp():int
+    + getMobHp():int
+    + getEliteHp():int
+    + getSuperEliteHp():int
+    + getCycleDuration():int
+    + isIncreaseDifficulty():boolean
+}
+
+class EasyGameMode{}
+
+class NormalGameMode{}
+
+class HardGameMode{}
+
+AbstractGameMode <|-- EasyGameMode
+AbstractGameMode <|-- NormalGameMode
+AbstractGameMode <|-- HardGameMode
+
+@enduml

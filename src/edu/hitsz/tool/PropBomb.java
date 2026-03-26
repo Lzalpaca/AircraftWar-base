@@ -1,20 +1,29 @@
 package edu.hitsz.tool;
 
+import edu.hitsz.aircraft.HeroAircraft;
 import edu.hitsz.bullet.BaseBullet;
 import edu.hitsz.basic.AbstractFlyingObject;
+import edu.hitsz.bullet.ScatteringShoot;
+import edu.hitsz.bullet.LoopShoot;
 
 import java.util.List;
 
-public class PropBoom extends AbstractTool
+public class PropBomb extends AbstractTool implements Tool
 {
-	public PropBoom(int locationX, int locationY, int speedX, int speedY)
+	public PropBomb(int locationX, int locationY, int speedX, int speedY)
 	{
 		super(locationX, locationY, speedX, speedY);
 	}
 
 	public void vanish()
 	{
-		System.out.println("Prop-Boom Supple");
 		isValid = false;
+	}
+
+	public void supply(HeroAircraft heroAircraft) {
+		if (heroAircraft.getGame() != null) {
+			heroAircraft.getGame().triggerBombEffect();
+		}
+		System.out.println("prop-bomb supply.");
 	}
 }

@@ -1,0 +1,43 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class GameRecordDaolmpl
+{
+    + {static} FILE_PATH:String
+    + records:List<GameRecord>
+    + GameRecordDaolmpl(GameRecord record)
+    + getAllRecords():List<GameRecord>
+    + printAllRecords():void
+    + loadRecords():void
+    + saveRecords():void
+    + addRecord(GameRecord record):void
+    + sortRecords():void
+    + clearRecords():void
+}
+
+interface GameRecordDao
+{
+    + getAllRecords():List<GameRecord>
+    + printAllRecords():void
+    + loadRecords():void
+    + saveRecords():void
+    + addRecord(GameRecord record):void
+    + sortRecords():void
+    + clearRecords():void
+}
+
+class GameRecord
+{
+	- userName:String
+	- score:int
+	- time:LocalDateTime
+	- {static} formatter:DateTimeFormatter
+	+ GameRecord(String userName, int score, LocalDateTime time)
+	+ GameRecord(String csvLine)
+	+ String toString()
+}
+
+GameRecordDao <|.. GameRecordDaolmpl
+GameRecord <.. GameRecordDaolmpl
+
+@enduml

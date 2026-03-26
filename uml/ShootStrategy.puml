@@ -1,0 +1,38 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+interface ShootStrategy
+{
+    shoot(AbstractAircraft aircraft, int shootNum):List<BaseBullet>
+}
+
+class StraightShoot
+{
+    + shoot(AbstractAircraft aircraft, int shootNum):List<BaseBullet>
+}
+
+class ScatteringShoot
+{
+    + shoot(AbstractAircraft aircraft, int shootNum):List<BaseBullet>
+}
+
+class LoopShoot
+{
+    + shoot(AbstractAircraft aircraft, int shootNum):List<BaseBullet>
+}
+
+ShootStrategy <|.. StraightShoot
+ShootStrategy <|.. ScatteringShoot
+ShootStrategy <|.. LoopShoot
+
+class ShootContext
+{
+    - strategy:ShootStrategy
+    + ShootContext(ShootStrategy strategy)
+    + setStrategy(ShootStrategy strategy):void
+    + executeStrategy(AbstractAircraft aircraft, int shootNum):List<BaseBullet>
+}
+
+ShootStrategy <.. ShootContext
+
+@enduml

@@ -2,6 +2,7 @@ package edu.hitsz.bullet;
 
 import edu.hitsz.application.Main;
 import edu.hitsz.basic.AbstractFlyingObject;
+import edu.hitsz.tool.BombObserver;
 
 /**
  * 子弹类。
@@ -9,11 +10,12 @@ import edu.hitsz.basic.AbstractFlyingObject;
  *
  * @author hitsz
  */
-public class AbstractBullet extends AbstractFlyingObject {
+public abstract class BaseBullet extends AbstractFlyingObject implements BombObserver
+{
 
     private int power = 10;
 
-    public AbstractBullet(int locationX, int locationY, int speedX, int speedY, int power) {
+    public BaseBullet(int locationX, int locationY, int speedX, int speedY, int power) {
         super(locationX, locationY, speedX, speedY);
         this.power = power;
     }
@@ -40,4 +42,12 @@ public class AbstractBullet extends AbstractFlyingObject {
     public int getPower() {
         return power;
     }
+
+	@Override
+	public void update() {
+		// 敌机子弹被炸弹清除
+		if (this instanceof EnemyBullet) {
+			this.vanish();
+		}
+	}
 }
